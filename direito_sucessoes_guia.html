@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direito das Sucessões — Guia Premium</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;min-height:100vh;padding:1rem}
+:root{
+  --p:#534AB7;--p2:#3C3489;--p3:#EEEDFE;--p4:#AFA9EC;
+  --t:#0F6E56;--t2:#E1F5EE;--t3:#1D9E75;
+  --a:#BA7517;--a2:#FAEEDA;--a3:#EF9F27;
+  --r:#A32D2D;--r2:#FCEBEB;--r3:#E24B4A;
+  --g:#5F5E5A;--g2:#F1EFE8;
+  --bg:#ffffff;--bg2:#f5f4f0;--txt:#1a1a1a;--txt2:#555;--bdr:#e0ddd4;
+}
+.wrap{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.hero{background:var(--p);border-radius:16px;padding:2rem;margin-bottom:2rem;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.07)}
+.hero::after{content:'';position:absolute;left:-20px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.hero h1{font-size:24px;font-weight:600;margin-bottom:.5rem;position:relative}
+.hero p{font-size:14px;opacity:.85;line-height:1.6;position:relative}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem;position:relative}
+.badge{background:rgba(255,255,255,0.18);padding:4px 12px;border-radius:20px;font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
+.nav-btn{background:#fff;border:1px solid #ccc;border-radius:20px;padding:7px 16px;font-size:13px;cursor:pointer;color:#555;transition:all .2s;font-family:inherit}
+.nav-btn.active,.nav-btn:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.section{display:none}
+.section.active{display:block}
+h2{font-size:20px;font-weight:600;color:var(--txt);margin:1.5rem 0 1rem;padding-bottom:.5rem;border-bottom:2px solid var(--p3)}
+h3{font-size:15px;font-weight:600;color:var(--p2);margin:1.2rem 0 .5rem}
+p,li{font-size:14px;line-height:1.7;color:var(--txt2)}
+ul{padding-left:1.2rem;margin:.5rem 0}
+li{margin:.3rem 0}
+strong{color:var(--txt);font-weight:600}
+.card{background:var(--bg);border:1px solid var(--bdr);border-radius:12px;padding:1rem 1.25rem;margin:.75rem 0}
+.card-p{border-left:3px solid var(--p)}
+.card-t{border-left:3px solid var(--t3)}
+.card-a{border-left:3px solid var(--a3)}
+.card-r{border-left:3px solid var(--r3)}
+.card-g{border-left:3px solid #888}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600;margin-bottom:.5rem}
+.tag-p{background:var(--p3);color:var(--p2)}
+.tag-t{background:var(--t2);color:var(--t)}
+.tag-a{background:var(--a2);color:var(--a)}
+.tag-r{background:var(--r2);color:var(--r)}
+.art{background:var(--p3);border-radius:8px;padding:.75rem 1rem;font-size:13px;color:var(--p2);margin:.5rem 0;font-style:italic;line-height:1.6}
+.alert{border-radius:8px;padding:.75rem 1rem;font-size:13px;margin:.5rem 0;line-height:1.6}
+.alert-warn{background:var(--a2);color:#412402}
+.alert-danger{background:var(--r2);color:#501313}
+.alert-ok{background:var(--t2);color:#04342C}
+.alert-info{background:#E6F1FB;color:#042C53}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stat-card{background:var(--bg2);border-radius:8px;padding:.75rem;text-align:center}
+.stat-num{font-size:22px;font-weight:700;color:var(--p);display:block}
+.stat-label{font-size:12px;color:var(--txt2);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:.75rem 0}
+th{background:var(--p);color:#fff;padding:8px 10px;text-align:left;font-weight:600}
+td{padding:7px 10px;border-bottom:1px solid var(--bdr);color:var(--txt2)}
+tr:nth-child(even) td{background:var(--bg2)}
+.mapa{font-family:'Courier New',monospace;font-size:12px;background:var(--bg2);border-radius:8px;padding:1rem;line-height:2;color:var(--txt2);white-space:pre;overflow-x:auto}
+.flash-card{background:var(--bg);border:1px solid var(--bdr);border-radius:12px;padding:1rem;margin:.6rem 0;cursor:pointer;transition:all .2s}
+.flash-card:hover{border-color:var(--p);box-shadow:0 2px 8px rgba(83,74,183,.1)}
+.flash-q{font-size:13px;font-weight:600;color:var(--txt)}
+.flash-a{font-size:13px;color:var(--t);margin-top:.5rem;display:none;padding-top:.5rem;border-top:1px solid var(--bdr)}
+.flash-card.open .flash-a{display:block}
+.flash-hint{font-size:11px;color:#aaa;margin-top:.3rem}
+.q-card{background:var(--bg);border:1px solid var(--bdr);border-radius:12px;padding:1rem 1.25rem;margin:.75rem 0}
+.q-enunc{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:.75rem}
+.q-opt{display:block;width:100%;font-size:13px;padding:8px 12px;margin:.3rem 0;border-radius:6px;cursor:pointer;border:1px solid var(--bdr);background:var(--bg2);color:var(--txt2);transition:all .15s;text-align:left;font-family:inherit}
+.q-opt:hover{border-color:var(--p);color:var(--p2)}
+.q-opt.correta{background:var(--t2);border-color:var(--t3);color:#04342C;font-weight:600}
+.q-opt.errada{background:var(--r2);border-color:var(--r3);color:#501313}
+.q-exp{font-size:13px;margin-top:.75rem;padding:.75rem;background:var(--a2);border-radius:6px;color:#412402;display:none;line-height:1.6}
+.q-exp.show{display:block}
+.pegadinha{background:var(--r2);border-radius:10px;padding:.75rem 1rem;margin:.5rem 0;font-size:13px;color:#501313;line-height:1.6}
+.pegadinha strong{color:var(--r)}
+.macete{background:var(--a2);border-radius:10px;padding:.75rem 1rem;margin:.5rem 0;font-size:13px;color:#412402;line-height:1.6}
+.macete strong{color:var(--a)}
+.check-list{padding-left:0!important}
+.check-list li{list-style:none;padding-left:0}
+.check-list li::before{content:'✓ ';color:var(--t3);font-weight:700}
+.mini-badge{display:inline-block;background:var(--p3);color:var(--p2);font-size:11px;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:600}
+hr{border:none;border-top:1px solid var(--bdr);margin:1.5rem 0}
+@media(max-width:500px){
+  .grid2{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  table{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1>⚖️ Direito das Sucessões</h1>
+  <p>Guia Premium — OAB &amp; Concursos<br>Sucessão legítima · Meação · Regimes de bens · Comoriência · Herança jacente</p>
+  <div class="badge-row">
+    <span class="badge">CC Arts. 1.788–1.853</span>
+    <span class="badge">49 páginas analisadas</span>
+    <span class="badge">10 módulos de estudo</span>
+  </div>
+</div>
+
+<nav>
+  <button class="nav-btn active" onclick="show('resumo',this)">Resumo</button>
+  <button class="nav-btn" onclick="show('topicos',this)">Tópicos</button>
+  <button class="nav-btn" onclick="show('mapa',this)">Mapa Mental</button>
+  <button class="nav-btn" onclick="show('tabelas',this)">Tabelas</button>
+  <button class="nav-btn" onclick="show('flash',this)">Flashcards</button>
+  <button class="nav-btn" onclick="show('questoes',this)">Questões</button>
+  <button class="nav-btn" onclick="show('pegadinhas',this)">Pegadinhas</button>
+  <button class="nav-btn" onclick="show('macetes',this)">Macetes</button>
+  <button class="nav-btn" onclick="show('final',this)">Revisão Final</button>
+</nav>
+
+<!-- RESUMO -->
+<div id="resumo" class="section active">
+<h2>Resumo Geral</h2>
+<div class="card card-p">
+<span class="tag tag-p">Conceito central</span>
+<p>A <strong>sucessão legítima</strong> ocorre quando a lei define quem herda, seguindo a <strong>ordem de vocação hereditária</strong> do art. 1.829 do Código Civil. É usada quando não há testamento, o testamento não contempla todo o patrimônio, ou é declarado nulo.</p>
+</div>
+<div class="grid3" style="margin:1rem 0">
+  <div class="stat-card"><span class="stat-num">1ª</span><span class="stat-label">Descendentes + cônjuge</span></div>
+  <div class="stat-card"><span class="stat-num">2ª</span><span class="stat-label">Ascendentes + cônjuge</span></div>
+  <div class="stat-card"><span class="stat-num">3ª</span><span class="stat-label">Cônjuge sozinho</span></div>
+</div>
+<div class="stat-card" style="margin-bottom:1rem"><span class="stat-num">4ª</span><span class="stat-label">Colaterais (até 4º grau)</span></div>
+<h3>Os 7 institutos principais</h3>
+<div class="card card-t"><span class="tag tag-t">1. Comoriência</span><p>Morte simultânea de duas ou mais pessoas que seriam herdeiras entre si, sem que se possa determinar quem faleceu primeiro. Presumem-se mortos no mesmo instante. <strong>Efeito:</strong> corta o vínculo sucessório entre elas.</p></div>
+<div class="card card-t"><span class="tag tag-t">2. Direito de representação</span><p>Herdeiro pré-morto é substituído por seus descendentes. Só na linha descendente e, excepcionalmente, para filhos de irmãos (sobrinhos) na linha colateral.</p></div>
+<div class="card card-p"><span class="tag tag-p">3. Meação</span><p>Não é herança! É a metade do patrimônio comum que já pertence ao cônjuge/companheiro pelo regime de bens. Calcula-se antes da herança.</p></div>
+<div class="card card-p"><span class="tag tag-p">4. Regimes de bens</span><p>Determinam quais bens comunicam e geram meação: comunhão parcial (legal/supletivo), comunhão universal, separação obrigatória, separação absoluta e participação final nos aquestos.</p></div>
+<div class="card card-a"><span class="tag tag-a">5. Herança jacente</span><p>Herança sem herdeiros conhecidos ou em que todos renunciaram. Nomeado curador, abre-se procedimento. Após 1 ano sem habilitação: declara-se <strong>vacante</strong>.</p></div>
+<div class="card card-a"><span class="tag tag-a">6. Petição de herança</span><p>Ação para o sucessor excluído do inventário pleitear seus direitos. Prazo: 10 anos da abertura da sucessão.</p></div>
+<div class="card card-g"><span class="tag" style="background:var(--g2);color:var(--g)">7. Sucessão colateral</span><p>Subsidiária: irmãos (2º grau), sobrinhos/tios (3º grau), primos/tios-avós (4º grau). Bilaterais recebem o dobro dos unilaterais.</p></div>
+<h3>Regra de ouro</h3>
+<div class="alert alert-warn"><strong>Quem herda não meia, quem meia não herda</strong> — na concorrência com descendentes, o cônjuge só herda se não tiver recebido meação sobre os bens em disputa (art. 1.829, I, CC).</div>
+</div>
+
+<!-- TOPICOS -->
+<div id="topicos" class="section">
+<h2>Tópicos Principais</h2>
+<h3>1. Comoriência (art. 8º CC)</h3>
+<div class="card card-t"><span class="tag tag-t">Definição</span><p>Morte de duas ou mais pessoas sucessoras entre si, na <strong>mesma ocasião</strong> (mesmo contexto de tempo — não precisa ser no mesmo lugar), sem que se possa determinar a precedência dos óbitos.</p></div>
+<div class="art">Art. 8º — Se dois ou mais indivíduos falecerem na mesma ocasião, não se podendo averiguar se algum dos comorientes precedeu aos outros, presumir-se-ão simultaneamente mortos.</div>
+<p style="margin:.5rem 0"><strong>Efeito jurídico:</strong> cada comoriente é tratado como pré-morto para o outro. A herança não se transmite entre eles.</p>
+<div class="alert alert-info"><strong>Direito de representação na comoriência:</strong> reconhecido pelo Enunciado 610 do CJF — descendentes e filhos de irmãos podem representar o comoriente.</div>
+<div class="alert alert-warn"><strong>Atenção:</strong> 1 minuto de diferença no atestado já descaracteriza a comoriência!</div>
+<h3>2. Direito Próprio vs. Direito de Representação</h3>
+<div class="grid2" style="margin:.5rem 0">
+<div class="card card-p"><span class="tag tag-p">Direito próprio (por cabeça)</span><p>Herda em seu próprio nome, em partes iguais com os demais do mesmo grau.</p></div>
+<div class="card card-t"><span class="tag tag-t">Direito de representação (por estirpe)</span><p>Herda o quinhão que seu ascendente pré-morto receberia. Pode receber valor diferente dos demais.</p></div>
+</div>
+<div class="alert alert-danger"><strong>Regras do direito de representação:</strong> (a) herdeiro deve ser PRÉ-MORTO; (b) deve ter deixado descendentes; (c) representantes são sempre descendentes; (d) ascendentes e cônjuge NUNCA têm direito de representação.</div>
+<h3>3. Meação (Cap. 16)</h3>
+<div class="card card-p"><p>A meação é calculada ANTES da herança. O livro das Sucessões não trata da meação — ela pertence ao Direito de Família.</p><ul><li>Patrimônio comum → divide-se pela metade → <strong>metade é meação</strong> do sobrevivente</li><li>A outra metade é 100% da herança do falecido</li><li>Cônjuge pode ser meeiro SEM ser herdeiro, e vice-versa</li></ul></div>
+<h3>4. Regimes de Bens</h3>
+<div class="card card-t"><span class="tag tag-t">Comunhão parcial (legal/supletivo)</span><p>Comunicam bens adquiridos <strong>onerosamente</strong> na constância do casamento. Bens anteriores e recebidos por herança/doação são particulares.</p></div>
+<div class="card card-t"><span class="tag tag-t">Comunhão universal</span><p>Todo ativo e passivo (passado, presente e futuro) comunica, salvo exceções do art. 1.668 CC.</p></div>
+<div class="card card-a"><span class="tag tag-a">Separação obrigatória (art. 1.641)</span><p>Imposta por lei (maiores de 70 anos, etc.). Pela Súmula 377 STF, comunicam-se bens adquiridos na constância — na prática funciona como comunhão parcial.</p></div>
+<div class="card card-a"><span class="tag tag-a">Separação absoluta (convencional)</span><p>Cada cônjuge tem patrimônio exclusivo. Nunca há meação. Bens adquiridos juntos são em condomínio. O cônjuge é <strong>sempre herdeiro</strong> do patrimônio particular.</p></div>
+<div class="card card-g"><span class="tag" style="background:var(--g2);color:var(--g)">Participação final nos aquestos</span><p>Durante o casamento: como separação. Na dissolução: apuram-se os aquestos e divide-se o sucesso financeiro. Pela doutrina majoritária e Enunciado 270: aplica-se a mesma limitação da comunhão parcial para fins sucessórios.</p></div>
+<h3>5. Sucessão de Descendentes</h3>
+<ul><li>Primeiros chamados. Mais próximos excluem os mais remotos.</li><li>Filhos de origens diferentes herdam em partes iguais — art. 227, §6º CF/88.</li><li>Cônjuge concorre conforme regime de bens.</li></ul>
+<div class="alert alert-warn"><strong>Filiação híbrida:</strong> posição majoritária (Enunciado 527 CJF) — cônjuge não tem direito ao ¼ mínimo na concorrência com descendentes que não são todos comuns.</div>
+<h3>6. Sucessão de Ascendentes</h3>
+<ul><li>Chamados se não houver descendentes.</li><li>Mais próximos excluem os mais remotos. Sem direito de representação.</li><li>Pai + mãe vivos: 50% cada. Só um vivo: 100% para ele.</li><li>Cônjuge concorre em qualquer regime: pai+mãe vivos → ⅓ cada; só um ascendente → ½ cada; avós → ½ cônjuge + ½ por linhas.</li></ul>
+<h3>7. Sucessão do Cônjuge</h3>
+<ul><li>Herda a totalidade na ausência de descendentes e ascendentes.</li><li>Direito real de habitação sobre o único imóvel residencial (art. 1.831 CC).</li><li>Para ser herdeiro: não pode estar separado de fato há mais de 2 anos (salvo culpa exclusiva do de cujus).</li></ul>
+<div class="alert alert-ok"><strong>Reserva mínima (art. 1.832):</strong> cônjuge que concorre com seus descendentes (todos comuns) tem direito a <strong>no mínimo ¼ da herança</strong>.</div>
+<h3>8. Companheiro — Inconstitucionalidade do art. 1.790</h3>
+<div class="alert alert-danger"><strong>STF — RE 646.721 e RE 878.694 (2017):</strong> art. 1.790 é inconstitucional. Aplicam-se ao companheiro as mesmas regras do cônjuge (art. 1.829). Efeitos modulados para partilhas sem trânsito em julgado.</div>
+<h3>9. Sucessão dos Colaterais</h3>
+<ul><li>Herdeiros facultativos. Podem ser privados por testamento.</li><li>Ordem: irmãos (2º grau) → sobrinhos e tios (sobrinhos ANTES dos tios — art. 1.843!) → primos, tios-avós e sobrinhos-netos (4º grau)</li><li><strong>Bilaterais recebem o dobro dos unilaterais</strong> (arts. 1.841 e 1.843 §2º)</li><li>Representação: apenas sobrinhos (filhos de irmãos pré-mortos), quando concorrem com outros irmãos.</li></ul>
+<div class="art">Fórmula: Total de irmãos/sobrinhos + nº dos que recebem dobrado (bilaterais) = X. 100/X = quinhão do unilateral. O bilateral = 2 × unilateral.</div>
+<h3>10. Herança Jacente e Vacante</h3>
+<p>Jacente → desconhece-se os herdeiros ou todos renunciaram. Procedimento: curador → busca de bens → edital (6 meses para habilitar) → 1 ano sem habilitação → sentença de vacância → Município/DF/União. Após 5 anos da abertura da sucessão: propriedade definitiva.</p>
+<h3>11. Petição de Herança</h3>
+<p>Ação real e universal. Prazo: 10 anos da abertura da sucessão. Herdeiro aparente de boa-fé devolve bens + frutos; de má-fé responde por benfeitorias necessárias apenas.</p>
+</div>
+
+<!-- MAPA MENTAL -->
+<div id="mapa" class="section">
+<h2>Mapa Mental</h2>
+<pre class="mapa">DIREITO DAS SUCESSÕES
+│
+├── 1. ABERTURA DA SUCESSÃO
+│    ├── Saisine: transmissão automática na morte
+│    ├── Comoriência → presunção de morte simultânea
+│    └── Herança jacente → vacante → ente público
+│
+├── 2. MEAÇÃO (≠ herança — Direito de Família)
+│    ├── Comunhão parcial → bens onerosamente adquiridos
+│    ├── Comunhão universal → todo ativo/passivo
+│    ├── Sep. obrigatória → como CPB (Súm. 377 STF)
+│    ├── Sep. absoluta → nunca há meação
+│    └── Part. final nos aquestos → divide sucesso
+│
+├── 3. SUCESSÃO LEGÍTIMA (art. 1.829 CC)
+│    │
+│    ├── 1ª CLASSE: Descendentes
+│    │    ├── Direito próprio (por cabeça)
+│    │    ├── Direito de representação (pré-morto)
+│    │    ├── Todos iguais (bio, adotivo, socioafetivo)
+│    │    └── Concorrência do cônjuge (varia por regime)
+│    │
+│    ├── 2ª CLASSE: Ascendentes
+│    │    ├── Mais próximo exclui mais remoto
+│    │    ├── SEM direito de representação
+│    │    ├── Divide por linhas (materna/paterna)
+│    │    └── Cônjuge concorre em qualquer regime
+│    │
+│    ├── 3ª CLASSE: Cônjuge / Companheiro
+│    │    ├── Herda tudo se não há desc./asc.
+│    │    ├── Direito real de habitação (art. 1.831)
+│    │    ├── Reserva mínima ¼ (art. 1.832)
+│    │    └── Companheiro = cônjuge (STF 2017)
+│    │
+│    └── 4ª CLASSE: Colaterais
+│         ├── Irmãos (2º grau)
+│         │    └── Bilateral = dobro do unilateral
+│         ├── Sobrinhos / Tios (3º grau)
+│         │    └── Sobrinho ANTES do tio (art. 1.843)
+│         └── Primos / Tios-avós (4º grau)
+│              └── Partes iguais
+│
+└── 4. INSTITUTOS PROCESSUAIS
+     ├── Direito de representação
+     │    ├── Só para pré-morto (nunca renunciante)
+     │    ├── Descendentes na linha reta
+     │    └── Sobrinhos na colateral
+     ├── Petição de herança (10 anos)
+     └── Herança jacente/vacante</pre>
+</div>
+
+<!-- TABELAS -->
+<div id="tabelas" class="section">
+<h2>Tabelas Comparativas</h2>
+<h3>Comoriência vs. Pré-morte</h3>
+<table><tr><th>Aspecto</th><th>Comoriência</th><th>Pré-morte</th></tr>
+<tr><td>Conceito</td><td>Morte simultânea (mesma ocasião)</td><td>Herdeiro falece ANTES do autor</td></tr>
+<tr><td>Prova</td><td>Impossível determinar quem foi 1º</td><td>Atestado comprova a ordem</td></tr>
+<tr><td>Transmissão</td><td>Não se transmite entre comorientes</td><td>Direito de representação ativado</td></tr>
+<tr><td>Herdeiros</td><td>Cadeia interrompida entre eles</td><td>Descendentes do pré-morto representam</td></tr>
+<tr><td>Inventário</td><td>1 por falecido</td><td>Pode haver 2 inventários</td></tr></table>
+<h3>Direito Próprio vs. Direito de Representação</h3>
+<table><tr><th>Aspecto</th><th>Direito Próprio</th><th>Direito de Representação</th></tr>
+<tr><td>Quando ocorre</td><td>Herdeiro vivo, herda em seu nome</td><td>Herdeiro pré-morto, substituído</td></tr>
+<tr><td>Distribuição</td><td>Por cabeça (partes iguais no grau)</td><td>Por estirpe (divide o quinhão do morto)</td></tr>
+<tr><td>Renúncia</td><td>Renunciante = inexistente, sem rep.</td><td>Só pré-morto tem representação</td></tr>
+<tr><td>Linhas</td><td>Descendente, ascendente e colateral</td><td>Só descendente + filhos de irmãos</td></tr></table>
+<h3>Herança Jacente vs. Herança Vacante</h3>
+<table><tr><th>Aspecto</th><th>Jacente</th><th>Vacante</th></tr>
+<tr><td>Conceito</td><td>Sem herdeiros conhecidos / renúncia total</td><td>Após sentença declaratória</td></tr>
+<tr><td>Fase</td><td>Transitória</td><td>Definitiva</td></tr>
+<tr><td>Gestão</td><td>Curador nomeado pelo juiz</td><td>Município, DF ou União</td></tr>
+<tr><td>Herdeiro aparece</td><td>Processo vira inventário</td><td>Pode reclamar em até 5 anos</td></tr></table>
+<h3>Cônjuge como meeiro e/ou herdeiro (concorrência com descendentes)</h3>
+<table><tr><th>Regime</th><th>Meação</th><th>Herda (desc. comuns)</th><th>Herda (desc. só do falecido)</th></tr>
+<tr><td>CPB — só comuns</td><td>Sim</td><td>Não</td><td>Sim</td></tr>
+<tr><td>CPB — só particulares</td><td>Não</td><td>Sim</td><td>Sim</td></tr>
+<tr><td>Comunhão universal</td><td>Sim (tudo)</td><td>Não</td><td>Não</td></tr>
+<tr><td>Sep. obrigatória</td><td>Sim (Súm. 377)</td><td>Não</td><td>Não</td></tr>
+<tr><td>Sep. absoluta</td><td>Não</td><td>Sim (sempre)</td><td>Sim (sempre)</td></tr></table>
+<h3>Bilaterais vs. Unilaterais</h3>
+<table><tr><th>Tipo</th><th>Conceito</th><th>Quinhão</th></tr>
+<tr><td>Bilateral</td><td>Mesmo pai e mesma mãe que o falecido</td><td>O dobro do unilateral</td></tr>
+<tr><td>Unilateral</td><td>Só um dos pais em comum</td><td>Metade do bilateral</td></tr>
+<tr><td>Fórmula</td><td colspan="2">X = total + nº bilaterais → 100/X = % unilateral → bilateral = 2 × unilateral</td></tr></table>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="flash" class="section">
+<h2>Flashcards <span class="mini-badge">Clique para revelar</span></h2>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">O que é comoriência e qual seu efeito jurídico principal?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">Morte simultânea (mesma ocasião, não necessariamente mesmo lugar) de pessoas sucessoras entre si, sem que se possa determinar quem faleceu primeiro. Efeito: corta o vínculo sucessório — a herança não se transmite entre os comorientes. Cada um é tratado como pré-morto para o outro.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Qual a diferença entre herança jacente e herança vacante?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">Jacente: fase transitória em que não se conhecem herdeiros ou todos renunciaram — gerida por curador. Vacante: fase definitiva após sentença declaratória, 1 ano após edital sem habilitação — passa ao Município, DF ou União. Após 5 anos: propriedade definitiva do ente público.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">O que significa "quem herda não meia, quem meia não herda"?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">Na concorrência do cônjuge com descendentes (art. 1.829, I), o cônjuge só herda em relação aos bens sobre os quais não tem meação (bens particulares do falecido). Sobre os bens comuns, já recebeu sua meação, então não herda novamente. Exceção: separação absoluta — nunca há meação, portanto sempre herda.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Quais são as condições para o direito de representação?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">1) Herdeiro deve ser PRÉ-MORTO (faleceu ANTES do autor); 2) Deve ter deixado descendentes; 3) Representantes são sempre descendentes do pré-morto; 4) Só existe na linha descendente e para filhos de irmãos na colateral; 5) Ascendentes e cônjuge NUNCA têm direito de representação.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Qual o prazo para propor ação de petição de herança?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">10 anos contados da abertura da sucessão (morte do de cujus). Atenção: ação de investigação de paternidade é imprescritível, mas a petição de herança prescreve em 10 anos.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Qual o regime de bens presumido (legal) para casamentos sem pacto antenupcial?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">Comunhão Parcial de Bens (CPB) — art. 1.640 CC. Para uniões estáveis, também se aplica o CPB (art. 1.725), salvo contrato escrito em sentido contrário.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Um irmão unilateral e um bilateral concorrem à herança. Como se divide?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">O bilateral recebe o dobro do unilateral. Fórmula: X = total de herdeiros + nº de bilaterais. 100/X = quinhão do unilateral. Ex: 1 unilateral + 1 bilateral → X = 2+1 = 3. Unilateral recebe 33,33%; bilateral recebe 66,66%.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">O que mudou com o STF sobre o art. 1.790 (companheiro)?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">O STF (RE 646.721 e RE 878.694, 2017) declarou o art. 1.790 inconstitucional. Aplica-se ao companheiro as mesmas regras do cônjuge (art. 1.829). Os efeitos alcançam partilhas sem trânsito em julgado e atos extrajudiciais sem escritura lavrada.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">O cônjuge tem direito ao mínimo de ¼ da herança sempre?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">Não. O direito ao mínimo de ¼ (art. 1.832) só existe quando o cônjuge concorre com seus PRÓPRIOS descendentes (todos comuns). Com descendente exclusivo do falecido, a regra do ¼ não se aplica (posição majoritária — Enunciado 527 CJF).</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Na sucessão de ascendentes, há direito de representação?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">NÃO. Na linha ascendente os mais próximos excluem os mais remotos por direito PRÓPRIO — nunca por representação. Art. 1.852: direito de representação só na linha descendente.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Qual a ordem de chamamento dos colaterais de 3º grau?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">SOBRINHOS são chamados ANTES dos TIOS, mesmo sendo ambos do 3º grau (art. 1.843 CC). Só na ausência de sobrinhos é que os tios são chamados.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Renunciante à herança tem seus filhos representando-o?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">NÃO. O renunciante é considerado inexistente — seus filhos não herdam por representação. Porém, se for o ÚNICO/ÚLTIMO da sua classe, a herança passa à classe subsequente (art. 1.811 CC), e todos os netos herdam por cabeça, inclusive os filhos do renunciante.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">O cônjuge em comunhão universal concorre com os descendentes?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">NÃO. O art. 1.829, I, exclui expressamente o cônjuge casado em comunhão universal da concorrência com descendentes. Neste regime, o cônjuge é apenas meeiro (todos os bens comunicam), sem ser herdeiro em concorrência com os filhos.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">O que é a Súmula 377 do STF e qual seu impacto?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">A Súmula 377 determina que no regime de separação legal de bens comunicam-se os bens adquiridos na constância do casamento. Na prática, transforma o regime de separação obrigatória em algo similar à comunhão parcial para fins de meação.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Como se divide a herança: cônjuge + pai + mãe do falecido vivos?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">⅓ para o cônjuge, ⅓ para o pai e ⅓ para a mãe. É a hipótese de concorrência do cônjuge com ascendentes de 1º grau em que há ambos os pais vivos.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Sobrinhos-netos podem representar sobrinhos pré-mortos na colateral?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">NÃO. O art. 1.853 é expresso: só filhos de IRMÃOS (sobrinhos) representam, quando concorrem com outros irmãos do falecido. Filhos de sobrinhos (sobrinhos-netos) ficam de fora — não há representação além desse grau na colateral.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">O que é o direito real de habitação do cônjuge?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">Direito de continuar residindo no único imóvel residencial da família (art. 1.831 CC). Independe de regime de bens, de receber herança ou meação, e da condição econômica. É direito legal, não se extingue com novo casamento ou união.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Qual o efeito da declaração de vacância da herança?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">A herança passa ao Município, Distrito Federal ou União (conforme a localização dos bens). A transmissão definitiva ocorre após 5 anos da abertura da sucessão. Antes disso, herdeiro que apareça ainda pode reclamar. Após os 5 anos: propriedade consolidada no ente público.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Como se aplica a fórmula dos bilaterais/unilaterais?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">X = total de herdeiros (irmãos ou sobrinhos) + número dos que recebem dobrado (bilaterais). 100 ÷ X = quinhão de cada unilateral. O bilateral recebe 2 × esse valor. Exemplo: 3 irmãos (1 unilateral + 2 bilaterais) → X = 3+2 = 5. Unilateral: 20%. Cada bilateral: 40%.</div></div>
+<div class="flash-card" onclick="this.classList.toggle('open')"><div class="flash-q">Qual artigo regula a ordem de vocação hereditária?</div><div class="flash-hint">Clique para ver a resposta</div><div class="flash-a">Art. 1.829 do Código Civil: I — descendentes, em concorrência com o cônjuge sobrevivente (ressalvas por regime); II — ascendentes, em concorrência com o cônjuge; III — ao cônjuge sobrevivente; IV — aos colaterais.</div></div>
+</div>
+
+<!-- QUESTOES -->
+<div id="questoes" class="section">
+<h2>Questões Estilo OAB/Concurso</h2>
+<div class="q-card">
+<div class="q-enunc">1. João e Maria são casados pelo regime de comunhão universal de bens e têm dois filhos, Paulo e Pedro. João falece. Em relação à herança:</div>
+<button class="q-opt" onclick="resp(this,'e','q1')">A) Maria é herdeira, concorrendo em ⅓ com cada filho.</button>
+<button class="q-opt" onclick="resp(this,'e','q1')">B) Maria herda ¼ da herança por força do art. 1.832.</button>
+<button class="q-opt" onclick="resp(this,'c','q1')">C) Maria é apenas meeira; Paulo e Pedro herdam toda a herança.</button>
+<button class="q-opt" onclick="resp(this,'e','q1')">D) Maria, Paulo e Pedro herdam em partes iguais.</button>
+<div id="q1" class="q-exp">✅ Correta: C. No regime de comunhão universal, o cônjuge é expressamente excluído da concorrência com descendentes (art. 1.829, I). Maria recebe apenas sua meação (50% do patrimônio comum). A herança restante (50%) vai integralmente para Paulo e Pedro, em partes iguais.</div>
+</div>
+<div class="q-card">
+<div class="q-enunc">2. (Certo ou Errado) "O companheiro sobrevivente, após o julgamento do STF em 2017, tem exatamente os mesmos direitos sucessórios do cônjuge, inclusive o direito real de habitação."</div>
+<button class="q-opt" onclick="resp(this,'c','q2')">CERTO</button>
+<button class="q-opt" onclick="resp(this,'e','q2')">ERRADO</button>
+<div id="q2" class="q-exp">✅ CERTO. O STF, ao julgar os REs 646.721 e 878.694 (2017), declarou inconstitucional o art. 1.790 CC e determinou a aplicação das mesmas regras do cônjuge ao companheiro, incluindo o direito real de habitação, a reserva do ¼ e todos os demais direitos sucessórios.</div>
+</div>
+<div class="q-card">
+<div class="q-enunc">3. Juliana, viúva, sem ascendentes ou descendentes, falece. Seus únicos herdeiros são seus tios: Agnes, Otávio, Ricardo e Denise. Cada um tem 3 filhos (primos de Juliana). Ricardo é pré-morto e Otávio renuncia. Como se divide a herança?</div>
+<button class="q-opt" onclick="resp(this,'e','q3')">A) Agnes, filhos de Otávio, filhos de Ricardo e Denise recebem 25% cada grupo.</button>
+<button class="q-opt" onclick="resp(this,'e','q3')">B) Agnes e Denise recebem ⅓; filhos de Ricardo ⅓; filhos de Otávio ⅓.</button>
+<button class="q-opt" onclick="resp(this,'c','q3')">C) Agnes e Denise recebem ⅓ cada; os 3 filhos de Ricardo representam e recebem ⅓ (11,11% cada); filhos de Otávio ficam sem nada.</button>
+<button class="q-opt" onclick="resp(this,'e','q3')">D) Todos os 9 filhos herdam em partes iguais (11,11% cada).</button>
+<div id="q3" class="q-exp">✅ Correta: C. Otávio renuncia → inexistente (filhos NÃO representam). Ricardo é pré-morto → seus 3 filhos representam por estirpe. Restam 3 grupos: Agnes + representação de Ricardo + Denise = ⅓ cada. Cada filho de Ricardo: 11,11%.</div>
+</div>
+<div class="q-card">
+<div class="q-enunc">4. (Certo ou Errado) "Na herança jacente, após 1 ano da publicação do edital sem habilitação, a herança é imediatamente incorporada ao patrimônio público de forma definitiva."</div>
+<button class="q-opt" onclick="resp(this,'e','q4')">CERTO</button>
+<button class="q-opt" onclick="resp(this,'c','q4')">ERRADO</button>
+<div id="q4" class="q-exp">✅ ERRADO. Após 1 ano sem habilitação, o juiz declara a herança VACANTE — mas a propriedade definitiva só se consolida após 5 anos da abertura da sucessão (art. 1.822 CC). Até lá, herdeiro que apareça pode reclamar seus direitos.</div>
+</div>
+<div class="q-card">
+<div class="q-enunc">5. Marcos falece sem descendentes. Seus pais são falecidos, mas possui dois avós paternos vivos e uma avó materna viva. Também deixou cônjuge. Como se divide a herança?</div>
+<button class="q-opt" onclick="resp(this,'e','q5')">A) Cônjuge recebe ½ e os 3 avós dividem o restante em ⅓ cada.</button>
+<button class="q-opt" onclick="resp(this,'c','q5')">B) Cônjuge recebe ½; avó materna recebe ¼ (50% da linha materna); cada avô paterno recebe ⅛ (25% da linha paterna ÷ 2).</button>
+<button class="q-opt" onclick="resp(this,'e','q5')">C) Cônjuge recebe ⅓; cada avô paterno ⅓; avó materna ⅓.</button>
+<button class="q-opt" onclick="resp(this,'e','q5')">D) Cônjuge recebe ¼; avós dividem o restante em partes iguais.</button>
+<div id="q5" class="q-exp">✅ Correta: B. Cônjuge concorrendo com ascendentes de grau superior (avós): recebe ½. O restante (50%) divide-se pelas linhas: linha materna 25% (1 avó materna = 25%) e linha paterna 25% (2 avôs = 12,5% cada). Sem direito de representação na linha ascendente.</div>
+</div>
+<div class="q-card">
+<div class="q-enunc">6. Arthur, divorciado, falece sem ascendentes ou descendentes. Tem 5 irmãos: Lucca e Gabriel (unilaterais), Jean, Rafael e Thomas (bilaterais). Lucca e Rafael são pré-mortos. Thomas e Gabriel renunciam. Como se divide?</div>
+<button class="q-opt" onclick="resp(this,'e','q6')">A) Jean, filhos de Lucca e filhos de Rafael recebem partes iguais.</button>
+<button class="q-opt" onclick="resp(this,'c','q6')">B) Jean recebe o dobro de cada filho de Lucca. Rafael é bilateral pré-morto: seus filhos representam com quinhão de bilateral. Thomas e Gabriel renunciam: inexistentes, sem representação.</button>
+<button class="q-opt" onclick="resp(this,'e','q6')">C) Todos os filhos de Lucca e Rafael herdam em partes iguais com Jean.</button>
+<button class="q-opt" onclick="resp(this,'e','q6')">D) Apenas Jean herda, pois os demais ou renunciaram ou são pré-mortos.</button>
+<div id="q6" class="q-exp">✅ Correta: B. Thomas e Gabriel renunciam → inexistentes, seus filhos não representam. Lucca (unilateral, pré-morto) e Rafael (bilateral, pré-morto): seus filhos representam. Jean é bilateral vivo. Herdeiros: Jean (bilateral) + filhos de Lucca (representam unilateral) + filhos de Rafael (representam bilateral). Aplica-se a fórmula bilateral/unilateral contando Jean, Lucca e Rafael. X = 3 + 2 bilaterais (Jean e Rafael) = 5. Unilateral (Lucca): 20% ÷ 3 filhos. Jean: 40%. Filhos de Rafael: 40% ÷ seus filhos.</div>
+</div>
+</div>
+
+<!-- PEGADINHAS -->
+<div id="pegadinhas" class="section">
+<h2>Pegadinhas e Erros Comuns</h2>
+<div class="pegadinha"><strong>⚠️ Pegadinha 1:</strong> Confundir renúncia com pré-morte. Renunciante = inexistente (filhos NÃO herdam por representação). Pré-morto = filhos SIM herdam por representação. A confusão é a mais clássica em questões!</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 2:</strong> Achar que herança jacente = herança vacante. São fases distintas. Jacente é transitória (curador). Vacante é definitiva (ente público). Banca adora trocar os conceitos.</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 3:</strong> "Comoriência ocorre apenas quando as pessoas morrem no mesmo lugar." ERRADO. É na mesma OCASIÃO (mesma condição de tempo), podendo ser locais diferentes.</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 4:</strong> Aplicar o ¼ mínimo do art. 1.832 em todos os casos. O ¼ só vale quando o cônjuge concorre com seus PRÓPRIOS descendentes (todos comuns). Com descendente exclusivo do falecido: sem ¼ garantido (posição majoritária).</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 5:</strong> Pensar que o cônjuge em comunhão universal concorre com os filhos na herança. NÃO concorre — é excluído expressamente pelo art. 1.829, I. Ele é apenas meeiro.</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 6:</strong> Confundir direito de habitação com usufruto vidual. Direito de habitação (art. 1.831): só o imóvel da família, sem contraprestação, não se extingue com novo casamento. São institutos distintos.</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 7:</strong> Na herança jacente: prazo do edital = 6 MESES para habilitar. Após 1 ANO sem habilitação → vacância declarada. Após 5 ANOS da abertura → propriedade definitiva. Os três prazos são diferentes e cobrados em prova!</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 8:</strong> Esquecer que sobrinhos PRECEDEM tios na colateral de 3º grau (art. 1.843 CC). Ambos são 3º grau, mas a lei criou preferência expressa para sobrinhos sobre tios.</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 9:</strong> Acreditar que o irmão unilateral não herda nada quando há bilateral. ERRADO — ambos herdam, mas o bilateral recebe o DOBRO do unilateral.</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 10:</strong> Misturar meação com herança no cálculo. A meação é retirada PRIMEIRO, antes de qualquer divisão. Calcule separadamente cada patrimônio (comum e particular) e só junte ao final.</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 11:</strong> O cônjuge separado de fato há menos de 2 anos ainda pode herdar. O art. 1.830 exige separação de fato há MAIS de 2 anos para excluir o cônjuge da herança.</div>
+<div class="pegadinha"><strong>⚠️ Pegadinha 12:</strong> Sobrinhos-netos representam sobrinhos pré-mortos na colateral. ERRADO — art. 1.853 limita expressamente: só filhos de IRMÃOS (sobrinhos) representam na colateral.</div>
+</div>
+
+<!-- MACETES -->
+<div id="macetes" class="section">
+<h2>Macetes e Memorização</h2>
+<div class="macete"><strong>🧠 Macete 1 — Ordem de vocação:</strong> "Desça Ao Chão Colegas" → Descendentes, Ascendentes, Cônjuge, Colaterais.</div>
+<div class="macete"><strong>🧠 Macete 2 — Pré-morto vs. Renunciante:</strong> "Morto representa, vivo que desiste não representa." Pré-morto = seus filhos herdam. Renunciante = seus filhos ficam de fora.</div>
+<div class="macete"><strong>🧠 Macete 3 — Fórmula bilateral/unilateral:</strong> X = total de herdeiros + número de bilaterais. 100/X = % de cada unilateral. O bilateral = 2 × unilateral. Aplica-se tanto para irmãos quanto para sobrinhos.</div>
+<div class="macete"><strong>🧠 Macete 4 — Prazos jacente/vacante:</strong> "Jacente espera (6 meses), Vacante declara (1 ano), 5 anos consolida." 6 meses edital → 1 ano = vacância → 5 anos = definitivo.</div>
+<div class="macete"><strong>🧠 Macete 5 — Cônjuge em CPB:</strong> Patrimônio comum → meeiro, não herdeiro. Patrimônio particular → herdeiro, não meeiro. Analise separadamente!</div>
+<div class="macete"><strong>🧠 Macete 6 — Comunhão Universal:</strong> "Tudo que é meu é seu — na vida E na morte." CUB: tudo comunica → cônjuge é só meeiro com descendentes. Nunca herda em concorrência com filhos.</div>
+<div class="macete"><strong>🧠 Macete 7 — Ascendentes e representação:</strong> "Ascendente sobe sozinho." Na linha ascendente NÃO há representação. Cada um herda por direito próprio — o vivo de grau mais próximo exclui os demais.</div>
+<div class="macete"><strong>🧠 Macete 8 — Sobrinhos antes de tios:</strong> "No 3º grau, sobrinho é chefe." Mesmo grau, mas art. 1.843 é claro: filhos dos irmãos (sobrinhos) ANTES dos tios.</div>
+<div class="macete"><strong>🧠 Macete 9 — Direito de habitação:</strong> "ÚNICO imóvel LEGAL — não perde nunca." É direito legal (independe de herança), sobre o ÚNICO imóvel residencial, e não se extingue com novo casamento.</div>
+<div class="macete"><strong>🧠 Macete 10 — Comoriência:</strong> "Mesmo tempo, não importa o lugar." E 1 minuto de diferença comprovado já descaracteriza. "Mesma ocasião" = condição de tempo, não de espaço.</div>
+<div class="macete"><strong>🧠 Macete 11 — STF e companheiro:</strong> "2017: companheiro = cônjuge." RE 646.721 e RE 878.694 — art. 1.790 inconstitucional. Tudo igual ao cônjuge a partir daí.</div>
+<div class="macete"><strong>🧠 Macete 12 — Petição de herança:</strong> "10 anos para chamar de volta quem ficou de fora." Investigação de paternidade = imprescritível. Petição de herança = 10 anos.</div>
+</div>
+
+<!-- REVISÃO FINAL -->
+<div id="final" class="section">
+<h2>Revisão Final Estratégica</h2>
+<h3>O que mais cai em prova</h3>
+<div class="grid2" style="margin:.5rem 0">
+<div class="card card-p"><p style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:.5rem">🔥 Temas quentes</p><ul class="check-list"><li>Concorrência cônjuge + descendentes por regime de bens</li><li>Bilateral vs. unilateral (fórmula)</li><li>Pré-morte vs. renúncia (representação)</li><li>Jacente vs. vacante (3 prazos)</li><li>Companheiro após STF 2017</li><li>Meação ≠ herança (cálculo separado)</li></ul></div>
+<div class="card card-t"><p style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:.5rem">📋 Artigos obrigatórios</p><ul class="check-list"><li>Art. 8º — Comoriência</li><li>Art. 1.788 — Sucessão legítima</li><li>Art. 1.829 — Ordem de vocação</li><li>Art. 1.831 — Direito de habitação</li><li>Art. 1.832 — Reserva do ¼</li><li>Art. 1.841/1.843 — Bilaterais/unilaterais</li><li>Art. 1.851/1.853 — Representação</li></ul></div>
+</div>
+<h3>Checklist para resolver questões difíceis</h3>
+<div class="alert alert-ok"><strong>Quando aparecer concorrência de cônjuge:</strong><br>1) Qual o regime de bens? 2) Há descendentes? Do falecido ou comuns? 3) Há bens particulares? 4) Aplica-se o ¼? Responda na ordem.</div>
+<div class="alert alert-warn"><strong>Quando aparecer colateral pré-morto:</strong><br>Era irmão do falecido? Seus filhos (sobrinhos) representam quando há outros irmãos vivos. Se era tio, primo etc.: sem representação.</div>
+<div class="alert alert-danger"><strong>Quando aparecer renúncia:</strong><br>Renunciante = INEXISTENTE. Filhos não herdam por representação, salvo se for o único da classe — aí vai para a próxima e todos herdam por cabeça.</div>
+<div class="alert alert-info"><strong>Estratégia geral:</strong><br>1) Monte a árvore genealógica. 2) Identifique o regime de bens. 3) Separe pré-mortos de renunciantes. 4) Calcule meação antes. 5) Elimine excluídos/indignos. 6) Aplique a fórmula bilateral se necessário.</div>
+<h3>Resumo ultra rápido</h3>
+<pre class="mapa">ORDEM: Descendentes → Ascendentes → Cônjuge → Colaterais
+
+CÔNJUGE HERDA com desc. SE:
+  CPB (bens particulares) | Sep. absoluta (sempre)
+
+CÔNJUGE NÃO herda com desc. SE:
+  CUB | Sep. obrigatória | CPB (só bens comuns)
+
+REPRESENTAÇÃO: só pré-morto | só desc. + filhos de irmãos
+RENÚNCIA: inexistente | filhos NÃO representam
+
+BILATERAIS = 2× UNILATERAIS
+Fórmula: X = total + nº bilaterais → 100/X = % unilateral
+
+SOBRINHOS antes de TIOS (3º grau — art. 1.843)
+
+MEAÇÃO ≠ HERANÇA → calcule ANTES e SEPARADO
+
+PRAZOS JACENTE:
+  6 meses (habilitar) → 1 ano (vacância) → 5 anos (definitivo)
+
+STF 2017: COMPANHEIRO = CÔNJUGE (art. 1.790 inconst.)
+
+¼ MÍNIMO: só com descendentes TODOS comuns
+
+COMORIÊNCIA: mesmo tempo, não precisa ser mesmo lugar
+  1 minuto de diferença no atestado → descaracteriza</pre>
+</div>
+
+</div>
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resp(btn,tipo,qid){
+  var card=btn.closest('.q-card');
+  card.querySelectorAll('.q-opt').forEach(function(o){
+    o.onclick=null;
+    o.style.cursor='default';
+  });
+  btn.classList.add(tipo==='c'?'correta':'errada');
+  document.getElementById(qid).classList.add('show');
+}
+</script>
+</body>
+</html>
